@@ -1,5 +1,7 @@
 # 🔗 URL Shortener API
 
+Sample solution for the [URL Shortening Service](https://roadmap.sh/projects/url-shortening-service) challenge from [roadmap.sh](https://roadmap.sh).
+
 A simple **RESTful API** built with Flask that allows users to shorten URLs, retrieve original URLs, update or delete them, and view usage statistics.
 
 ---
@@ -39,57 +41,67 @@ A simple **RESTful API** built with Flask that allows users to shorten URLs, ret
    App will run at:
 👉 http://127.0.0.1:5000
 
-🛠️ API Endpoints
+<br>
+
+## 🛠️ API Endpoints
 
 1. Create Short URL
    ```sh
    POST /shorten
    ```
    Request:
-{
-  "url": "https://www.example.com/some/long/url"
-}
-   Response:
+   ```sh
    {
-  "id": "1",
-  "url": "https://www.example.com/some/long/url",
-  "shortCode": "abc123",
-  "createdAt": "2025-08-26T15:36:04Z",
-  "updatedAt": "2025-08-26T15:36:04Z"
-}
-
-2. Retrieve Original URL
+      "url": "https://www.example.com/some/long/url"
+    }
+   ```
+   Response:
+   ```sh
+    {
+    "id": "1",
+    "url": "https://www.example.com/some/long/url",
+    "shortCode": "abc123",
+    "createdAt": "2025-08-26T15:36:04Z",
+    "updatedAt": "2025-08-26T15:36:04Z"
+    }
+   ```
+3. Retrieve Original URL
    ```sh
     GET /shorten/<shortCode>
    ```
    Response:
+   ```sh
    {
-  "id": "1",
-  "url": "https://www.example.com/some/long/url",
-  "shortCode": "abc123",
-  "createdAt": "2025-08-26T15:36:04Z",
-  "updatedAt": "2025-08-26T15:36:04Z"
-}
-
-3. Update Short URL
+   "id": "1",
+   "url": "https://www.example.com/some/long/url",
+   "shortCode": "abc123",
+   "createdAt": "2025-08-26T15:36:04Z",
+   "updatedAt": "2025-08-26T15:36:04Z"
+   }
+   ```
+5. Update Short URL
    ```sh
    PUT /shorten/<shortCode>
    ```
    Request:
+   ```
    {
-  "url": "https://www.example.com/some/updated/url"
-}
+   "url": "https://www.example.com/some/updated/url"
+   }
+   ```
 
    Response:
+   ```
    {
-  "id": "1",
-  "url": "https://www.example.com/some/updated/url",
-  "shortCode": "abc123",
-  "createdAt": "2025-08-26T15:36:04Z",
-  "updatedAt": "2025-08-26T16:00:00Z"
-}
+   "id": "1",
+   "url": "https://www.example.com/some/updated/url",
+    "shortCode": "abc123",
+   "createdAt": "2025-08-26T15:36:04Z",
+   "updatedAt": "2025-08-26T16:00:00Z"
+   }
+   ```
 
-4. Delete Short URL
+7. Delete Short URL
    ```sh
    DELETE /shorten/<shortCode>
    ```
@@ -98,45 +110,52 @@ A simple **RESTful API** built with Flask that allows users to shorten URLs, ret
    204 No Content
    ```
 
-5. Get URL Statistics
+8. Get URL Statistics
     ```sh 
     GET /shorten/<shortCode>/stats
     ```
     Response:
+    ```sh
     {
-  "id": "1",
-  "url": "https://www.example.com/some/long/url",
-  "shortCode": "abc123",
-  "createdAt": "2025-08-26T15:36:04Z",
-  "updatedAt": "2025-08-26T15:36:04Z",
-  "accessCount": 10
-}
+   "id": "1",
+   "url": "https://www.example.com/some/long/url",
+   "shortCode": "abc123",
+   "createdAt": "2025-08-26T15:36:04Z",
+   "updatedAt": "2025-08-26T15:36:04Z",
+   "accessCount": 10
+   }
+    ```
 
-🧪 Testing with curl
+# 🧪 Testing with curl
 
    Create:
+   ```sh
    curl -X POST http://127.0.0.1:5000/shorten \
   -H "Content-Type: application/json" \
   -d '{"url": "https://example.com"}'
-
+   ```
    Retrieve:
+   ```sh
    curl -X GET http://127.0.0.1:5000/shorten/<shortCode>
-   
+   ```
    Update:
+   ```
    curl -X PUT http://127.0.0.1:5000/shorten/<shortCode> \
   -H "Content-Type: application/json" \
   -d '{"url": "https://newexample.com"}'
-
+   ```
    Delete:
+   ```
    curl -X DELETE http://127.0.0.1:5000/shorten/<shortCode>
-
+   ```
    Stats:
+   ```
    curl -X GET http://127.0.0.1:5000/shorten/<shortCode>/stats
-
-📄 License
+   ```
+# 📄  License
 MIT License – feel free to use and modify.
 
-🙌 Contributing
+## 🙌 Contributing
 Pull requests are welcome! If you find any issues, please open an issue or create a PR.
 
 ---
